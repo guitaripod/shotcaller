@@ -144,7 +144,7 @@ wait_for_ssh() {
 first_boot() {
   python3 -m http.server "$SEED_PORT" --bind 127.0.0.1 --directory "$DIR/seed" >/dev/null 2>&1 &
   local seed=$!
-  trap 'kill $seed 2>/dev/null || true' RETURN
+  trap "kill $seed 2>/dev/null || true; trap - RETURN" RETURN
   local -a a
   mapfile -t a < <(args open)
   qemu-system-x86_64 "${a[@]}" -smbios "type=1,serial=ds=nocloud;s=http://10.0.2.2:$SEED_PORT/" -daemonize
@@ -168,7 +168,7 @@ install_in_guest() {
   uv build --wheel --out-dir "$DIR/dist" "$REPO" >/dev/null 2>&1
   wheel="$(ls -t "$DIR"/dist/*.whl | head -1)"
   guest 'mkdir -p ~/server/game ~/dist ~/shotcaller ~/.config/shotcaller ~/.local/share/shotcaller'
-  push --info=progress2 --exclude=/players/ --exclude=/userraw/logs/ --exclude=/userraw/games_mp.log \
+  push --info=progress2 --exclude=/players/ --exclude=/sentry/ --exclude=/cache/ --exclude=/iw4x-launcher --exclude=/userraw/logs/ --exclude=/userraw/games_mp.log \
     --exclude=/userraw/scriptdata/shotcaller/ "$server/game/" iw4x@127.0.0.1:server/game/
   push "$wheel" iw4x@127.0.0.1:dist/
   push --exclude=.git --exclude=__pycache__ --exclude=.pytest_cache "$REPO/" iw4x@127.0.0.1:shotcaller/

@@ -30,4 +30,4 @@ The game server unit hides your home, other disks and the session bus from the g
 
 ## Files the update keeps
 
-`update.sh` never overwrites `userraw/server.cfg`, `secrets.cfg`, `games_mp.log`, `scriptdata/`, `logs/`, `demos/`, `players/`, `steam_appid.txt`, and the shotcaller and IW4MAdmin scripts. Everything else follows the game install.
+`update.sh` never overwrites `userraw/server.cfg`, `secrets.cfg`, `games_mp.log`, `scriptdata/`, `logs/`, `demos/`, `players/`, `sentry/`, the launcher and its `cache/`, `steam_appid.txt`, and the shotcaller and IW4MAdmin scripts. Everything else follows the game install.
