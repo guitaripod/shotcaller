@@ -7,6 +7,8 @@ SHOTCALLER_BIN="${SHOTCALLER_BIN:-shotcaller}"
 
 EXCLUDES=(
   --exclude=/players/
+  --exclude=/cache/
+  --exclude=/iw4x-launcher
   --exclude=/steam_appid.txt
   --exclude=/zone-conversion.log
   --exclude=/userraw/server.cfg
