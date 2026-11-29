@@ -43,12 +43,12 @@ Measured with a counting UDP proxy between headless clients and the server: abou
 
 Players run the current IW4x client, and a server on an older `iw4x.dll` refuses them. The server directory is an rsync copy of the Steam install, which the IW4x launcher keeps current.
 
-`update.sh` (run hourly by the `<unit>-update.timer`) diffs the Steam install against the server copy and, when something differs:
+`update.sh` (run hourly by the `<unit>-update.timer`) first runs the IW4x launcher in the Steam install when `iw4x-launcher` sits there and the game is closed (`--skip-launch --no-shortcuts --no-connect-protocol`), then diffs the Steam install against the server copy and, when something differs:
 
 1. does nothing while any human is connected (it asks `shotcaller players`), so a match is never cut short;
 2. otherwise syncs the files, leaving the server's own config, secrets, logs, scriptdata and the shotcaller and IW4MAdmin scripts alone, and restarts the unit.
 
-`FORCE=1 ops/iw4x-server/update.sh` skips the empty-room check. The game files themselves (map zones, `iw4x.dll`) come only from the Steam install; update that with the launcher first.
+`FORCE=1 ops/iw4x-server/update.sh` skips the empty-room check. The game files themselves (map zones, `iw4x.dll`) come only from the Steam install; without the launcher there, update it by hand first.
 
 ## Fresh clients and missing maps
 

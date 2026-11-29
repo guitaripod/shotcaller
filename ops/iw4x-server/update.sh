@@ -59,6 +59,27 @@ humans_online() {
   "$SHOTCALLER_BIN" -c "$SHOTCALLER_CONFIG" players 2>/dev/null || echo 99
 }
 
+# Succeeds when a process is running from the Steam install, which is the game itself.
+client_running() {
+  local proc
+  for proc in /proc/[0-9]*; do
+    [ "$(readlink "$proc/cwd" 2>/dev/null)" = "$STEAM_GAME_DIR" ] && return 0
+  done
+  return 1
+}
+
+# Brings the Steam install up to the latest IW4x release with the official launcher, when it is installed there and the game is closed.
+update_client() {
+  [ -x "$STEAM_GAME_DIR/iw4x-launcher" ] || return 0
+  if client_running; then
+    echo "the game is running: client update postponed"
+    return 0
+  fi
+  (cd "$STEAM_GAME_DIR" && ./iw4x-launcher --skip-launch --no-shortcuts --no-connect-protocol </dev/null >/dev/null 2>&1) \
+    || echo "the IW4x launcher failed; see $STEAM_GAME_DIR/cache"
+}
+
+update_client
 changes="$(pending_changes)"
 if [ -z "$changes" ]; then
   echo "server copy is up to date"
