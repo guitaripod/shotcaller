@@ -162,7 +162,11 @@ backup() {
     "iw4x@$( [ "$port" = 22 ] && echo "$GUEST" || echo "$RELAY" ):iw4madmin/app/Database/Database.db" \
     "iw4x@$( [ "$port" = 22 ] && echo "$GUEST" || echo "$RELAY" ):.config/shotcaller/shotcaller.toml" \
     "iw4x@$( [ "$port" = 22 ] && echo "$GUEST" || echo "$RELAY" ):server/game/userraw/scriptdata/shotcaller/" \
-    "$today/" 2>/dev/null || say "WARN the backup copy failed"
+    "$today/" 2>/dev/null || {
+    rmdir "$today" 2>/dev/null || true
+    say "WARN the backup copy failed"
+    return 0
+  }
 
   state_set backup "$stamp"
   say "backed up to $today"
